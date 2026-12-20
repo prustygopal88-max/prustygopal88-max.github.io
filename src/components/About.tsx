@@ -42,10 +42,10 @@ export function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Primary Bio Card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 26, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
             <SpotlightCard className="h-full p-7 sm:p-9">
@@ -72,10 +72,10 @@ export function About() {
             {PORTFOLIO.about.metrics.map((metric, idx) => (
               <motion.div
                 key={metric.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.52, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 26, scale: 0.94 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.56, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               >
                 <SpotlightCard
                   className="h-full p-5 sm:p-6 flex flex-col justify-between min-h-[138px]"
@@ -108,10 +108,10 @@ export function About() {
 
             {/* Animated Pipeline Visual Tile: Data -> ML Models -> Intelligent Applications */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.62, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="col-span-2"
             >
               <SpotlightCard className="p-5 sm:p-6" spotlightColor="rgba(45, 212, 191, 0.14)">

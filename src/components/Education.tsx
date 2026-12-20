@@ -58,10 +58,10 @@ export function Education() {
 
         {/* Engineering Degree Card (HSC/SSC intentionally omitted per instruction) */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          initial={{ opacity: 0, y: 26, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
         >
           <SpotlightCard className="p-7 sm:p-9 mb-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -152,10 +152,10 @@ export function Education() {
             return (
               <motion.div
                 key={cred.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, y: 22, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.56, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
               >
                 <SpotlightCard
                   className="h-full p-6 sm:p-7"

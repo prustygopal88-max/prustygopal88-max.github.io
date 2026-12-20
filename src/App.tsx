@@ -2,6 +2,8 @@ import { useCallback, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useTheme } from './hooks/useTheme';
 import { Preloader } from './components/Preloader';
+import { ScrollProgressHUD } from './components/ScrollProgressHUD';
+import { ScrollDivider } from './components/ScrollDivider';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -22,7 +24,8 @@ export default function App() {
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<number | null>(null);
 
-  const handleReady = useCallback(() => setReady(true), []);
+  const handleStartReveal = useCallback(() => setReady(true), []);
+  const handleComplete = useCallback(() => setReady(true), []);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -41,7 +44,9 @@ export default function App() {
           Skip to main content
         </a>
 
-        <Preloader onComplete={handleReady} />
+        <Preloader onStartReveal={handleStartReveal} onComplete={handleComplete} />
+
+        <ScrollProgressHUD />
 
         <Navbar
           theme={theme}
@@ -55,12 +60,19 @@ export default function App() {
             ready={ready}
             onOpenResume={() => setResumeOpen(true)}
           />
+          <ScrollDivider />
           <About />
+          <ScrollDivider />
           <Skills />
+          <ScrollDivider />
           <Experience />
+          <ScrollDivider />
           <Projects />
+          <ScrollDivider />
           <GitHubSection />
+          <ScrollDivider />
           <Education />
+          <ScrollDivider />
           <Contact onToast={showToast} />
         </main>
 

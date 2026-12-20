@@ -1,5 +1,5 @@
-import React, { lazy, Suspense, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Download, Mail } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 import { GitHubIcon, LinkedInIcon, StatusDot } from './Icons';
@@ -25,6 +25,17 @@ const CHIP_POSITIONS = [
 export function Hero({ theme, ready, onOpenResume }: HeroProps) {
   const [titleIdx, setTitleIdx] = useState(0);
   const { enableHeavyVisuals, enablePointerEffects, prefersReducedMotion } = useReducedMotionSafe();
+  const heroRef = useRef<HTMLElement>(null);
+
+  // Scroll-away depth parallax as user leaves Hero
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const heroContentY = useTransform(heroScroll, [0, 1], [0, -56]);
+  const heroContentOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.18]);
+  const heroPortraitY = useTransform(heroScroll, [0, 1], [0, 42]);
+  const heroCanvasScale = useTransform(heroScroll, [0, 1], [1, 1.08]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -69,6 +80,7 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
 
   return (
     <section
+      ref={heroRef}
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -76,9 +88,14 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
     >
       {/* Subtle 3D interactive neural canvas (lazy loaded, skipped on reduced-motion / mobile / low-power) */}
       {enableHeavyVisuals && (
-        <Suspense fallback={null}>
-          <NeuralField3D theme={theme} />
-        </Suspense>
+        <motion.div
+          style={prefersReducedMotion ? undefined : { scale: heroCanvasScale }}
+          className="pointer-events-none absolute inset-0"
+        >
+          <Suspense fallback={null}>
+            <NeuralField3D theme={theme} />
+          </Suspense>
+        </motion.div>
       )}
 
       {/* Subtle architectural vignette so foreground stays crisp */}
@@ -96,7 +113,14 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
       <div className="relative z-10 mx-auto w-full max-w-[1180px] px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-10">
           {/* Left Column */}
-          <div className="lg:col-span-7 flex flex-col items-start">
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { y: heroContentY, opacity: heroContentOpacity }
+            }
+            className="lg:col-span-7 flex flex-col items-start"
+          >
             {/* Eyebrow pill with live amber signal dot */}
             <motion.div
               custom={0.05}
@@ -292,10 +316,17 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
                 {PORTFOLIO.person.location}
               </span>
             </motion.div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Layered Portrait Composition */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <motion.div
+            style={
+              prefersReducedMotion
+                ? undefined
+                : { y: heroPortraitY, opacity: heroContentOpacity }
+            }
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 20 }}
               animate={ready ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.94, y: 20 }}
@@ -473,7 +504,7 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
                 );
               })}
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </div>
 

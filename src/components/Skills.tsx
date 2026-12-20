@@ -92,10 +92,10 @@ export function Skills() {
               return (
                 <motion.div
                   key={group.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.5, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, y: 28, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.55, delay: idx * 0.065, ease: [0.22, 1, 0.36, 1] }}
                   className={`${colSpan} transition-opacity duration-300 ${isDimmed ? 'opacity-45' : 'opacity-100'}`}
                   onMouseEnter={() => setHoveredId(group.id)}
                   onMouseLeave={() => setHoveredId(null)}

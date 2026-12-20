@@ -146,10 +146,10 @@ export function GitHubSection() {
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.48, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, y: 24, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.54, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
               className="block h-full"
             >
               <SpotlightCard className="h-full p-6 flex flex-col justify-between">

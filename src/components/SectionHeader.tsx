@@ -35,16 +35,18 @@ export function SectionHeader({ index, eyebrow, title, subtitle }: SectionHeader
         />
       </div>
 
-      <motion.h2
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.12]"
-        style={{ color: 'var(--text-primary)' }}
-      >
-        {title}
-      </motion.h2>
+      <div className="overflow-hidden">
+        <motion.h2
+          initial={{ opacity: 0, y: '100%' }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold tracking-[-0.03em] leading-[1.12] pb-1"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          {title}
+        </motion.h2>
+      </div>
 
       {subtitle && (
         <motion.p

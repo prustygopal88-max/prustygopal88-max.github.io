@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight, FolderGit2, Layers } from 'lucide-react';
 import { PORTFOLIO, type ProjectItem } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
@@ -61,10 +61,36 @@ function ProjectTiltFrame({
   );
 }
 
+function ScrollDepthProjectCard({
+  children,
+  enabled,
+}: {
+  children: React.ReactNode;
+  enabled: boolean;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 96%', 'center 56%'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [34, 0]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.965, 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7], [0.45, 1]);
+
+  return (
+    <motion.div
+      ref={ref}
+      style={enabled ? { y, scale, opacity } : undefined}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export function Projects() {
   const [activeTab, setActiveTab] = useState<FilterTab>('All Projects');
   const [selected, setSelected] = useState<ProjectItem | null>(null);
-  const { enablePointerEffects } = useReducedMotionSafe();
+  const { enablePointerEffects, prefersReducedMotion } = useReducedMotionSafe();
 
   const filtered =
     activeTab === 'All Projects'
@@ -152,7 +178,8 @@ export function Projects() {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={enablePointerEffects ? { y: -3 } : undefined}
                 >
-                  <SpotlightCard
+                  <ScrollDepthProjectCard enabled={!prefersReducedMotion}>
+                    <SpotlightCard
                     className="p-5 sm:p-7 lg:p-8"
                     spotlightColor={
                       idx % 2 === 0
@@ -327,6 +354,7 @@ export function Projects() {
                       </div>
                     </div>
                   </SpotlightCard>
+                  </ScrollDepthProjectCard>
                 </motion.article>
               );
             })}
