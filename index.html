@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gopal Prusty | AI/ML Engineer &amp; AI Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Gopal Prusty — AI/ML Engineer and AI Developer based in Mumbai, India. Building intelligent systems across machine learning, NLP, RAG, federated learning, and backend engineering."
+    />
+    <meta name="author" content="Gopal Prusty" />
+    <meta name="theme-color" content="#050811" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gopal Prusty | AI/ML Engineer &amp; AI Developer" />
+    <meta
+      property="og:description"
+      content="AI/ML Engineer building practical systems with machine learning, NLP, RAG, federated learning, explainable AI, and Python/FastAPI backends."
+    />
+    <meta property="og:image" content="./images/gopal.jpg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gopal Prusty | AI/ML Engineer &amp; AI Developer" />
+    <meta
+      name="twitter:description"
+      content="AI/ML Engineer building practical systems with machine learning, NLP, RAG, federated learning, explainable AI, and Python/FastAPI backends."
+    />
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('gp-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          var root = document.documentElement;
+          root.classList.toggle('dark', theme === 'dark');
+          root.classList.toggle('light', theme === 'light');
+          root.style.colorScheme = theme;
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (Person — intentionally omits phone number) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gopal Prusty",
+        "jobTitle": "AI/ML Engineer | AI Developer",
+        "email": "mailto:prustygopal88@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Vidyalankar Institute of Technology, Mumbai"
+        },
+        "sameAs": [
+          "https://github.com/prustygopal88-max",
+          "https://www.linkedin.com/in/prusty-gopal"
+        ],
+        "knowsAbout": [
+          "Artificial Intelligence",
+          "Machine Learning",
+          "Natural Language Processing",
+          "Retrieval-Augmented Generation",
+          "Federated Learning",
+          "Explainable AI",
+          "Python",
+          "FastAPI"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
