@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Award, Cloud, GraduationCap, Sparkles } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
 import { SpotlightCard } from './SpotlightCard';
+import { ApertureReveal, ScrollGlide } from './ScrollChoreography';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
 
 function AnimatedCGPA({ value }: { value: string }) {
@@ -57,13 +57,8 @@ export function Education() {
         />
 
         {/* Engineering Degree Card (HSC/SSC intentionally omitted per instruction) */}
-        <motion.div
-          initial={{ opacity: 0, y: 26, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <SpotlightCard className="p-7 sm:p-9 mb-6">
+        <ApertureReveal className="mb-6">
+          <SpotlightCard className="p-7 sm:p-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8">
                 <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -142,7 +137,7 @@ export function Education() {
               </div>
             </div>
           </SpotlightCard>
-        </motion.div>
+        </ApertureReveal>
 
         {/* Two Refined Certification & Training Cards (No fake IDs or URLs) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -150,12 +145,11 @@ export function Education() {
             const Icon = cred.type === 'Certification' ? Award : Cloud;
             const accent = cred.type === 'Certification' ? 'var(--accent-indigo-hover)' : 'var(--accent-teal-highlight)';
             return (
-              <motion.div
+              <ScrollGlide
                 key={cred.title}
-                initial={{ opacity: 0, y: 22, scale: 0.96 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.56, delay: idx * 0.09, ease: [0.22, 1, 0.36, 1] }}
+                fromX={idx === 0 ? -36 : 36}
+                fromY={32}
+                fromRotate={idx === 0 ? -1.5 : 1.5}
               >
                 <SpotlightCard
                   className="h-full p-6 sm:p-7"
@@ -201,7 +195,7 @@ export function Education() {
                     </div>
                   </div>
                 </SpotlightCard>
-              </motion.div>
+              </ScrollGlide>
             );
           })}
         </div>

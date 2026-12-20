@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail, MapPin, Send } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
 import { SpotlightCard } from './SpotlightCard';
+import { ScrollGlide } from './ScrollChoreography';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 
 interface ContactProps {
@@ -52,13 +52,7 @@ export function Contact({ onToast }: ContactProps) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Direct Contact Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
+          <ScrollGlide fromX={-34} fromY={32} tilt={6} className="lg:col-span-6">
             <SpotlightCard className="h-full p-7 sm:p-9 flex flex-col justify-between">
               <div>
                 <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--accent-teal-highlight)' }}>
@@ -189,16 +183,10 @@ export function Contact({ onToast }: ContactProps) {
                 </a>
               </div>
             </SpotlightCard>
-          </motion.div>
+          </ScrollGlide>
 
           {/* Clearly Labeled Email-Draft Launcher (never fakes a "Message sent" state) */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-6"
-          >
+          <ScrollGlide fromX={34} fromY={32} tilt={6} className="lg:col-span-6">
             <SpotlightCard className="h-full p-7 sm:p-9">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--accent-indigo-hover)' }}>
@@ -280,7 +268,7 @@ export function Contact({ onToast }: ContactProps) {
                 </button>
               </form>
             </SpotlightCard>
-          </motion.div>
+          </ScrollGlide>
         </div>
       </div>
     </section>

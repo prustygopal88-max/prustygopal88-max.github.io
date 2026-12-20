@@ -33,9 +33,12 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
     offset: ['start start', 'end start'],
   });
   const heroContentY = useTransform(heroScroll, [0, 1], [0, -56]);
-  const heroContentOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.18]);
-  const heroPortraitY = useTransform(heroScroll, [0, 1], [0, 42]);
-  const heroCanvasScale = useTransform(heroScroll, [0, 1], [1, 1.08]);
+  const heroContentX = useTransform(heroScroll, [0, 1], [0, -40]);
+  const heroContentOpacity = useTransform(heroScroll, [0, 0.85], [1, 0.14]);
+  const heroPortraitY = useTransform(heroScroll, [0, 1], [0, 44]);
+  const heroPortraitX = useTransform(heroScroll, [0, 1], [0, 42]);
+  const heroPortraitRotate = useTransform(heroScroll, [0, 1], [0, 3.2]);
+  const heroCanvasScale = useTransform(heroScroll, [0, 1], [1, 1.1]);
 
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
@@ -117,9 +120,9 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
             style={
               prefersReducedMotion
                 ? undefined
-                : { y: heroContentY, opacity: heroContentOpacity }
+                : { x: heroContentX, y: heroContentY, opacity: heroContentOpacity }
             }
-            className="lg:col-span-7 flex flex-col items-start"
+            className="lg:col-span-7 flex flex-col items-start will-change-transform"
           >
             {/* Eyebrow pill with live amber signal dot */}
             <motion.div
@@ -323,9 +326,9 @@ export function Hero({ theme, ready, onOpenResume }: HeroProps) {
             style={
               prefersReducedMotion
                 ? undefined
-                : { y: heroPortraitY, opacity: heroContentOpacity }
+                : { x: heroPortraitX, y: heroPortraitY, rotate: heroPortraitRotate, opacity: heroContentOpacity }
             }
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            className="lg:col-span-5 flex justify-center lg:justify-end will-change-transform"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 20 }}

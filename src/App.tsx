@@ -4,6 +4,8 @@ import { useTheme } from './hooks/useTheme';
 import { Preloader } from './components/Preloader';
 import { ScrollProgressHUD } from './components/ScrollProgressHUD';
 import { ScrollDivider } from './components/ScrollDivider';
+import { AmbientScrollOrbs } from './components/ScrollChoreography';
+import { KineticMarquee } from './components/KineticMarquee';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -46,6 +48,7 @@ export default function App() {
 
         <Preloader onStartReveal={handleStartReveal} onComplete={handleComplete} />
 
+        <AmbientScrollOrbs />
         <ScrollProgressHUD />
 
         <Navbar
@@ -54,13 +57,31 @@ export default function App() {
           onOpenResume={() => setResumeOpen(true)}
         />
 
-        <main id="main-content">
+        <main id="main-content" className="relative z-10">
           <Hero
             theme={theme}
             ready={ready}
             onOpenResume={() => setResumeOpen(true)}
           />
-          <ScrollDivider />
+          <KineticMarquee
+            label="Core AI and engineering stack"
+            items={[
+              'Python',
+              'FastAPI',
+              'RAG Systems',
+              'Natural Language Processing',
+              'Federated Learning',
+              'Flower',
+              'SHAP',
+              'LIME',
+              'Scikit-learn',
+              'XGBoost',
+              'OpenCV',
+              'PostgreSQL',
+              'Flask',
+              'SQL',
+            ]}
+          />
           <About />
           <ScrollDivider />
           <Skills />
@@ -68,7 +89,21 @@ export default function App() {
           <Experience />
           <ScrollDivider />
           <Projects />
-          <ScrollDivider />
+          <KineticMarquee
+            reverse
+            baseVelocity={-1.45}
+            label="Focus domains"
+            items={[
+              'FORENSIQ',
+              'FedCredit',
+              'Multimodal Fake Media Detection',
+              'Multi-Cloud File Backup',
+              'PECS Assessment Platform',
+              'Explainable AI',
+              'Data Preprocessing',
+              'Fuzzy Logic',
+            ]}
+          />
           <GitHubSection />
           <ScrollDivider />
           <Education />

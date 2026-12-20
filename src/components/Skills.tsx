@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
 import { Code2, Cpu, Database, Network, Server, Wrench } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
 import { SpotlightCard } from './SpotlightCard';
+import { ScrollGlide } from './ScrollChoreography';
 
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
   languages: Code2,
@@ -90,16 +90,18 @@ export function Skills() {
                   : 'rgba(20, 184, 166, 0.16)';
 
               return (
-                <motion.div
+                <div
                   key={group.id}
-                  initial={{ opacity: 0, y: 28, scale: 0.96 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.55, delay: idx * 0.065, ease: [0.22, 1, 0.36, 1] }}
                   className={`${colSpan} transition-opacity duration-300 ${isDimmed ? 'opacity-45' : 'opacity-100'}`}
                   onMouseEnter={() => setHoveredId(group.id)}
                   onMouseLeave={() => setHoveredId(null)}
                 >
+                  <ScrollGlide
+                    className="h-full"
+                    fromX={group.id === 'tools' ? 0 : idx % 2 === 0 ? -24 : 24}
+                    fromY={36}
+                    tilt={9}
+                  >
                   <SpotlightCard
                     className="h-full p-6 sm:p-7"
                     spotlightColor={spotColor}
@@ -168,7 +170,8 @@ export function Skills() {
                       ))}
                     </div>
                   </SpotlightCard>
-                </motion.div>
+                  </ScrollGlide>
+                </div>
               );
             })}
           </div>

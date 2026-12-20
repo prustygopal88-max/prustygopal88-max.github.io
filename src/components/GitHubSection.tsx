@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowUpRight, BookMarked, Calendar, GitFork, Star } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
 import { SpotlightCard } from './SpotlightCard';
+import { ScrollGlide } from './ScrollChoreography';
 import { GitHubIcon } from './Icons';
 
 interface RepoRecord {
@@ -141,17 +141,19 @@ export function GitHubSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {repos.slice(0, 4).map((repo, idx) => (
-            <motion.a
+            <ScrollGlide
               key={repo.name}
-              href={repo.html_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.54, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-              className="block h-full"
+              fromX={idx % 2 === 0 ? -28 : 28}
+              fromY={34}
+              fromRotate={idx % 2 === 0 ? -1.4 : 1.4}
+              className="h-full"
             >
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block h-full"
+              >
               <SpotlightCard className="h-full p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-2.5">
@@ -196,7 +198,8 @@ export function GitHubSection() {
                   )}
                 </div>
               </SpotlightCard>
-            </motion.a>
+              </a>
+            </ScrollGlide>
           ))}
         </div>
 

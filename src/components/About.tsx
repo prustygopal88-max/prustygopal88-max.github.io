@@ -3,6 +3,7 @@ import { ArrowRight, Cpu, Database, Sparkles } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolio';
 import { SectionHeader } from './SectionHeader';
 import { SpotlightCard } from './SpotlightCard';
+import { ApertureReveal, ScrollGlide } from './ScrollChoreography';
 import { useReducedMotionSafe } from '../hooks/useReducedMotionSafe';
 
 export function About() {
@@ -41,13 +42,7 @@ export function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Primary Bio Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 26, scale: 0.97 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.62, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7"
-          >
+          <ApertureReveal className="lg:col-span-7">
             <SpotlightCard className="h-full p-7 sm:p-9">
               <div className="flex items-center justify-between mb-6 pb-4" style={{ borderBottom: '1px solid var(--border-hairline)' }}>
                 <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em]" style={{ color: 'var(--text-muted)' }}>
@@ -65,17 +60,16 @@ export function About() {
                 ))}
               </div>
             </SpotlightCard>
-          </motion.div>
+          </ApertureReveal>
 
           {/* Right Bento Stack: 4 Metric Tiles + Compact Visual Pipeline Tile */}
           <div className="lg:col-span-5 grid grid-cols-2 gap-5">
             {PORTFOLIO.about.metrics.map((metric, idx) => (
-              <motion.div
+              <ScrollGlide
                 key={metric.label}
-                initial={{ opacity: 0, y: 26, scale: 0.94 }}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.56, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                fromX={idx % 2 === 0 ? 18 : 34}
+                fromY={34 + idx * 10}
+                tilt={8}
               >
                 <SpotlightCard
                   className="h-full p-5 sm:p-6 flex flex-col justify-between min-h-[138px]"
@@ -103,17 +97,11 @@ export function About() {
                     </div>
                   </div>
                 </SpotlightCard>
-              </motion.div>
+              </ScrollGlide>
             ))}
 
             {/* Animated Pipeline Visual Tile: Data -> ML Models -> Intelligent Applications */}
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.62, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="col-span-2"
-            >
+            <ScrollGlide className="col-span-2" fromY={46} tilt={6}>
               <SpotlightCard className="p-5 sm:p-6" spotlightColor="rgba(45, 212, 191, 0.14)">
                 <div className="flex items-center justify-between mb-4">
                   <span className="font-mono-tech text-[10.5px] uppercase tracking-[0.16em]" style={{ color: 'var(--text-muted)' }}>
@@ -180,7 +168,7 @@ export function About() {
                   })}
                 </div>
               </SpotlightCard>
-            </motion.div>
+            </ScrollGlide>
           </div>
         </div>
       </div>
